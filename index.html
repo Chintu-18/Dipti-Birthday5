@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Someone Special ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    background: linear-gradient(to bottom, #5c0000, #990000);
+    color: white;
+    overflow: hidden;
+}
+
+.section {
+    display: none;
+    margin-top: 12%;
+    width: 85%;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 24px;
+    line-height: 1.6;
+}
+
+.active {
+    display: block;
+}
+
+.line {
+    opacity: 0;
+    margin: 15px 0;
+    transition: opacity 1.5s;
+}
+
+.show {
+    opacity: 1;
+}
+
+.name {
+    font-size: 36px;
+    min-height: 45px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff; }
+    to { text-shadow: 0 0 30px #ff9999; }
+}
+
+button {
+    margin: 10px;
+    padding: 10px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    background: white;
+    color: red;
+}
+
+button:hover {
+    background: pink;
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 8s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="section active">
+
+    <div class="line">Someone very special was born on this beautiful day… ✨</div>
+    <div class="line">And the world became a little brighter because of her smile 💕</div>
+
+    <div class="line name" id="typedName"></div>
+
+    <div class="line">I truly hope this year brings you peace, happiness and everything your heart quietly wishes for 🌸</div>
+    <div class="line">Stay the way you are… because that’s exactly what makes you special 💖</div>
+    <div class="line">Talking to you has honestly become my favorite part of the day 🥺✨</div>
+
+    <div class="line">
+        Did you like it? 🥺❤️ <br>
+        <button onclick="goToPage2()">Yes 💖</button>
+        <button onclick="replyNo()">No 🙈</button>
+    </div>
+
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="section">
+
+    <div>
+        💖 You just made this moment even more special for me… <br><br>
+        I didn’t know how to express it before,  
+        but talking to you genuinely makes my days better 🥺✨ <br><br>
+        There’s something calm and beautiful about you…  
+        and I’m really grateful that you are part of my life 💕 <br><br>
+        I just hope I can always make you smile  
+        the way you unknowingly make me smile ❤️ <br><br>
+        — Sunil 💌
+    </div>
+
+    <br><br>
+
+    <div>
+        🥺 Can I continue being the reason behind your smile? ❤️ <br><br>
+        <button onclick="proposalYes()">You already are 😌</button>
+        <button onclick="proposalMaybe()">Maybe… let’s see 💕</button>
+    </div>
+
+</div>
+
+<script>
+
+// Page1 Animation
+const lines = document.querySelectorAll('#page1 .line');
+let index = 0;
+
+function showNextLine() {
+    if (index < lines.length) {
+        lines[index].classList.add('show');
+
+        if (lines[index].classList.contains("name")) {
+            typeName();
+        }
+
+        index++;
+        setTimeout(showNextLine, 2000);
+    }
+}
+showNextLine();
+
+// Typing Effect
+const text = "Happy Birthday Dipti ❤️";
+let i = 0;
+
+function typeName() {
+    if (i < text.length) {
+        document.getElementById("typedName").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeName, 100);
+    }
+}
+
+// Floating Hearts Background
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => { heart.remove(); }, 8000);
+}
+setInterval(createHeart, 800);
+
+// Switch Page
+function goToPage2() {
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+}
+
+// No Button
+function replyNo() {
+    alert("Aww… then I’ll have to try even harder to make you smile 😌❤️");
+}
+
+// Proposal Responses
+function proposalYes() {
+    alert("That means more to me than you know… ❤️🥺");
+}
+
+function proposalMaybe() {
+    alert("Then I’ll keep trying softly, without rushing anything 💕");
+}
+
+</script>
+
+</body>
+</html>
